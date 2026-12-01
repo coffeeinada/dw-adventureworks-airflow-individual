@@ -1,6 +1,6 @@
 
-CREATE SCHEMA IF NOT EXISTS dw;
 
+CREATE SCHEMA IF NOT EXISTS dw;
 
 CREATE TABLE IF NOT EXISTS dw.etl_controle_carga (
     nome_pipeline VARCHAR(100) PRIMARY KEY,
@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS dw.dim_tempo (
     dia_semana INT NOT NULL,
     eh_fim_de_semana BOOLEAN NOT NULL
 );
+
 CREATE TABLE IF NOT EXISTS dw.dim_fornecedor (
     sk_fornecedor SERIAL PRIMARY KEY,
     vendor_id_nk INT NOT NULL UNIQUE,
@@ -32,6 +33,7 @@ CREATE TABLE IF NOT EXISTS dw.dim_fornecedor (
     preferencial_flag BOOLEAN,
     data_atualizacao TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
 
 CREATE TABLE IF NOT EXISTS dw.dim_produto (
     sk_produto SERIAL PRIMARY KEY,
@@ -54,7 +56,6 @@ CREATE TABLE IF NOT EXISTS dw.dim_metodo_envio (
     taxa_por_peso NUMERIC(18,4) NOT NULL DEFAULT 0,
     data_atualizacao TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
-
 
 CREATE TABLE IF NOT EXISTS dw.fato_compras (
     sk_fato_compra BIGSERIAL PRIMARY KEY,
